@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: compassionate-rekha-d285c748df-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: compassionate-rekha-d285c748df
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

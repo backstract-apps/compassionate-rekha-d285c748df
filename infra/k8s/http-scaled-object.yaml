@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: compassionate-rekha-d285c748df-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-9682af-coll-344a0c95029848c393196c0e762529b7/ # e.g. /infallible-naveen-... compassionate-rekha-d285c748df/
+  scaleTargetRef:
+    name: compassionate-rekha-d285c748df-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: compassionate-rekha-d285c748df-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
